@@ -1,36 +1,28 @@
 ﻿namespace TwitterClone.Domain;
 
-public class User
+public class User: BaseEntity
 {
-    private Guid _id;
-    private string? _userName;
-    private string? _email;
-    private DateTime _createdAt;
-    private DateTime _modifiedAt;
-
-    private User()
+    private string _firstName= null! ;
+    private string _lastName= null! ;
+    private string _email= null! ;    
+    private User(): base(Guid.NewGuid())
     {
-        _id= Guid.NewGuid();
-        _createdAt= DateTime.UtcNow;
-    }
-    public Guid Id{ get{return _id;}}
+        
+    }    
 
-    public string? UserName{
-        get{return _userName;}
-        set{_userName= value;}
-        }
-    public string? Email
+    public required string FirstName
+    {
+        get{return _firstName;}
+        set{_firstName= value;}
+    }
+    public required string LastName
+    {
+        get{return _lastName;}
+        set{_lastName= value;}
+    }
+    public required string Email
     {
         get{return _email;}
         set{_email= value;}
-    }
-    public DateTime CreatedAt
-    {
-        get{return _createdAt;}
-    }
-    public DateTime ModifiedAt
-    {
-        get{return _modifiedAt;}
-        set{_modifiedAt = value;}
     }
 }

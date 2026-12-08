@@ -1,30 +1,22 @@
 ﻿namespace TwitterClone.Domain;
 
-public class Notification
-{
-    private Guid _id;
+public class Notification: BaseEntity
+{    
     private Guid _userId;
-    private string? _type;      
+    private string _type= null! ;      
     private string? _message;
-    private bool _isRead;      
-    private DateTime _createdAt;
-    private DateTime _modifiedAt;
+    private bool _isRead;          
 
-     public Notification()
+     public Notification(): base(Guid.NewGuid())
     {
-        _id= Guid.NewGuid();
-        _createdAt= DateTime.UtcNow;
-    }
-     public Guid Id
-    {
-        get{return _id;}
-    }
+        
+    }    
     public Guid UserId
     {
         get{return _userId;}
         set{_userId= value;}
     }
-    public string? Type
+    public required string Type
     {
         get{return _type;}
         set{_type =value;}
@@ -38,14 +30,5 @@ public class Notification
         {
             get { return _isRead; }
             set { _isRead = value; }
-        }   
-     public DateTime CreatedAt
-    {
-        get{return _createdAt;}
-    }
-    public DateTime ModifiedAt
-    {
-        get{return _modifiedAt;}
-        set{_modifiedAt = value;}
-    }
+        }       
 }

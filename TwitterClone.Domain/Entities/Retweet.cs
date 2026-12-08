@@ -1,23 +1,16 @@
 ﻿namespace TwitterClone.Domain;
 
-public class Retweet
-{
-    private Guid _id;
+public class Retweet: BaseEntity
+{    
     private Guid _userId;
     private Guid _tweetId;
-    private string? _comment;    
-    private DateTime _createdAt;
-    private DateTime _modifiedAt;
-
-     public Retweet()
+    private string _comment= null! ;    
+    
+    public Retweet(): base(Guid.NewGuid())
     {
-        _id= Guid.NewGuid();
-        _createdAt= DateTime.UtcNow;
+    
     }
-     public Guid Id
-    {
-        get{return _id;}
-    }
+    
     public Guid UserId
     {
         get{return _userId;}
@@ -28,18 +21,9 @@ public class Retweet
         get{return _tweetId;}
         set{_tweetId= value;}
     }
-    public string? Comment
+    public required string Comment
     {
         get{return _comment;}
         set{_comment =value;}
-    }
-     public DateTime CreatedAt
-    {
-        get{return _createdAt;}
-    }
-    public DateTime ModifiedAt
-    {
-        get{return _modifiedAt;}
-        set{_modifiedAt = value;}
-    }
+    }     
 }

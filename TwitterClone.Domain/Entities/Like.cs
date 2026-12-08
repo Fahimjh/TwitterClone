@@ -1,22 +1,15 @@
 ﻿namespace TwitterClone.Domain;
 
-public class Like
-{
-    private Guid _id;
+public class Like: BaseEntity
+{    
     private Guid _userId;
     private Guid _tweetId;    
-    private DateTime _createdAt;
-    private DateTime _modifiedAt;
-
-     public Like()
+    
+    public Like(): base(Guid.NewGuid())
     {
-        _id= Guid.NewGuid();
-        _createdAt= DateTime.UtcNow;
+        
     }
-     public Guid Id
-    {
-        get{return _id;}
-    }
+    
     public Guid UserId
     {
         get{return _userId;}
@@ -26,14 +19,5 @@ public class Like
     {
         get{return _tweetId;}
         set{_tweetId= value;}
-    }
-     public DateTime CreatedAt
-    {
-        get{return _createdAt;}
-    }
-    public DateTime ModifiedAt
-    {
-        get{return _modifiedAt;}
-        set{_modifiedAt = value;}
-    }
+    }    
 }
