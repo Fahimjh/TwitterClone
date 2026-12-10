@@ -3,7 +3,7 @@
 public class Tweet:BaseEntity
 {
     private Guid _userId;
-    private string _content= null! ;
+    private string _content;
     
     public Tweet(): base(Guid.NewGuid())
     {
@@ -14,9 +14,14 @@ public class Tweet:BaseEntity
         get{return _userId;}
         set{_userId= value;}
     }
-    public required string Content
+    public string Content
     {
         get{return _content;}
         set{ _content=value;}
+    }
+    public override string DescribeRecord()
+    {
+        string baseRecord= base.DescribeRecord();
+        return $"{baseRecord}, UserId: {UserId}, Content: {"Content"}";
     }    
 }

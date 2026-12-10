@@ -4,7 +4,7 @@ public class Retweet: BaseEntity
 {    
     private Guid _userId;
     private Guid _tweetId;
-    private string _comment= null! ;    
+    private string _comment ;    
     
     public Retweet(): base(Guid.NewGuid())
     {
@@ -21,9 +21,14 @@ public class Retweet: BaseEntity
         get{return _tweetId;}
         set{_tweetId= value;}
     }
-    public required string Comment
+    public string Comment
     {
         get{return _comment;}
         set{_comment =value;}
-    }     
+    }
+    public override string DescribeRecord()
+    {
+        string baseRecord= base.DescribeRecord();
+        return $"{baseRecord}, UserId: {UserId}, TweetId: {TweetId}, Comment: {"Comment"}";
+    }      
 }

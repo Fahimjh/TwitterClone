@@ -11,4 +11,9 @@ public class FriendRequestNotification: Notification
     {
         Message = message;
     }
+    public override string DescribeRecord()
+    {
+        string baseRecord= base.DescribeRecord();
+        return $"{baseRecord}, RequestByUserId: {RequestByUserId}";
+    }
 }

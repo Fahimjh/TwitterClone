@@ -11,4 +11,9 @@ public class CommentNotification: Notification
     {
         Message = message;
     }
+    public override string DescribeRecord()
+    {
+        string baseRecord= base.DescribeRecord();
+        return $"{baseRecord}, CommentByUserId: {CommentByUserId}";
+    }
 }

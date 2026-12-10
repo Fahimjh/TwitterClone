@@ -19,5 +19,10 @@ public class Follow: BaseEntity
     {
         get{return _followingId;}
         set{_followingId= value;}
-    }        
+    }  
+    public override string DescribeRecord()
+    {
+        string baseRecord= base.DescribeRecord();
+        return $"{baseRecord}, FollowerId: {FollowerId}, FollowingId: {FollowingId}";
+    }      
 }

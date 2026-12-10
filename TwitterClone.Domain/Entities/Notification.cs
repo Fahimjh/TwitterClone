@@ -3,8 +3,8 @@
 public class Notification: BaseEntity
 {    
     private Guid _userId;
-    private string _type= null!;      
-    private string? _message;
+    private string _type;      
+    private string _message;
     private bool _isRead;          
 
     public Notification(string notificationType): base(Guid.NewGuid())
@@ -16,7 +16,7 @@ public class Notification: BaseEntity
         get{return _userId;}
         set{_userId= value;}
     }
-    public required string Type
+    public string Type
     {
         get{return _type;}
         set{_type =value;}
@@ -27,8 +27,13 @@ public class Notification: BaseEntity
         set{_message =value;}
     } 
     public bool IsRead
-        {
-            get { return _isRead; }
-            set { _isRead = value; }
-        }       
+    {
+        get { return _isRead; }
+        set { _isRead = value; }
+    }
+    public override string DescribeRecord()
+    {
+        string baseRecord= base.DescribeRecord();
+        return $"{baseRecord}, UserId: {UserId}, Type: {Type}, Message: {Message}, IsRead: {IsRead}";
+    }
 }

@@ -19,5 +19,10 @@ public class Like: BaseEntity
     {
         get{return _tweetId;}
         set{_tweetId= value;}
+    }
+    public override string DescribeRecord()
+    {
+        string baseRecord= base.DescribeRecord();
+        return $"{baseRecord}, UserId: {UserId}, TweetId: {TweetId}";
     }    
 }

@@ -2,27 +2,32 @@
 
 public class User: BaseEntity
 {
-    private string _firstName= null! ;
-    private string _lastName= null! ;
-    private string _email= null! ;    
+    private string _firstName;
+    private string _lastName;
+    private string _email;    
     private User(): base(Guid.NewGuid())
     {
         
     }    
 
-    public required string FirstName
+    public string FirstName
     {
         get{return _firstName;}
         set{_firstName= value;}
     }
-    public required string LastName
+    public string LastName
     {
         get{return _lastName;}
         set{_lastName= value;}
     }
-    public required string Email
+    public string Email
     {
         get{return _email;}
         set{_email= value;}
+    }
+    public override string DescribeRecord()
+    {
+        string baseRecord= base.DescribeRecord();
+        return $"{baseRecord}, FirstName: {FirstName}, LastName: {LastName}, Email: {Email}";
     }
 }

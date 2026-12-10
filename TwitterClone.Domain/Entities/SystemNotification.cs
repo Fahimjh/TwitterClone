@@ -10,4 +10,8 @@ public class SystemNotification: Notification
     {
         Message = message;
     }
+    public override string DescribeRecord()
+    {
+        return base.DescribeRecord();
+    }
 }

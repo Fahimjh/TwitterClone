@@ -4,7 +4,7 @@ public class Message: BaseEntity
 {
     private Guid _senderId;
     private Guid _receiverId;
-    private string _content= null!;      
+    private string _content;      
     private DateTime _sentAt;    
     private bool _isRead;      
 
@@ -22,7 +22,7 @@ public class Message: BaseEntity
         get{return _receiverId;}
         set{_receiverId= value;}
     }
-    public required string Content
+    public string Content
     {
         get{return _content;}
         set{_content =value;}
@@ -33,8 +33,13 @@ public class Message: BaseEntity
         set{_sentAt = value;}
     }
     public bool IsRead
-        {
-            get { return _isRead; }
-            set { _isRead = value; }
-        }       
+    {
+        get { return _isRead; }
+        set { _isRead = value; }
+    }
+     public override string DescribeRecord()
+    {
+        string baseRecord= base.DescribeRecord();
+        return $"{baseRecord}, SenderId: {SenderId}, ReceiverId: {ReceiverId}, SentAt: {SentAt}, IsRead: {IsRead}";
+    }
 }
