@@ -6,4 +6,8 @@ public class SystemNotification: Notification
     {
         
     }
+    public void AddMessage(string message)
+    {
+        Message = message;
+    }
 }

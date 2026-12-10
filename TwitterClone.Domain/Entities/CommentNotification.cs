@@ -7,4 +7,8 @@ public class CommentNotification: Notification
         CommentByUserId= commentByUserId;
     }
     public Guid CommentByUserId {get; set;}
+    public void AddMessage(string message)
+    {
+        Message = message;
+    }
 }

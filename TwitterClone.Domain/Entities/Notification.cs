@@ -4,10 +4,10 @@ public class Notification: BaseEntity
 {    
     private Guid _userId;
     private string _type= null!;      
-    private string _message= null!;
+    private string? _message;
     private bool _isRead;          
 
-     public Notification(string notificationType): base(Guid.NewGuid())
+    public Notification(string notificationType): base(Guid.NewGuid())
     {
         _type= notificationType;
     }    
@@ -21,7 +21,7 @@ public class Notification: BaseEntity
         get{return _type;}
         set{_type =value;}
     }
-    public required string Message
+    protected string Message
     {
         get{return _message;}
         set{_message =value;}

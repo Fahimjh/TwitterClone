@@ -7,4 +7,8 @@ public class FriendRequestNotification: Notification
         RequestByUserId= requestByUserId;
     }
     public Guid RequestByUserId{get; set;}
+    public void AddMessage(string message)
+    {
+        Message = message;
+    }
 }

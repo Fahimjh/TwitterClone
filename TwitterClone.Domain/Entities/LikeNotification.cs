@@ -7,4 +7,8 @@ public class LikeNotification: Notification
         LikeByUserId= likeByUserId;
     }
     public Guid LikeByUserId{get; set;}
+    public void AddMessage(string message)
+    {
+        Message = message;
+    }
 }
